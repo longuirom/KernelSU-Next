@@ -346,7 +346,7 @@ int ksu_handle_vfs_read(struct file **file_ptr, char __user **buf_ptr,
 	}
 
 	const char *short_name = file->f_path.dentry->d_name.name;
-	if (strcmp(short_name, "atrace.rc")) {
+	if (strcmp(short_name, "init.rc")) {
 		// we are only interest `atrace.rc` file name file
 		return 0;
 	}
@@ -357,7 +357,7 @@ int ksu_handle_vfs_read(struct file **file_ptr, char __user **buf_ptr,
 		return 0;
 	}
 
-	if (strcmp(dpath, "/system/etc/init/atrace.rc")) {
+	if (strcmp(dpath, "/system/etc/init/hw/init.rc")) {
 		return 0;
 	}
 
