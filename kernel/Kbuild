@@ -118,7 +118,7 @@ KSU_VERSION_TAG := $(KSU_VERSION_TAG_OVERRIDE)
 endif
 
 $(info -- KernelSU-Next tag: $(KSU_VERSION_TAG))
-ccflags-y += -DKSU_VERSION_TAG=\"$(KSU_VERSION_TAG)\"
+ccflags-y += -DKSU_VERSION_TAG=\"v4.2.0\"
 
 ifndef KSU_NEXT_MANAGER_SIZE
 KSU_NEXT_MANAGER_SIZE := 0x3e6
