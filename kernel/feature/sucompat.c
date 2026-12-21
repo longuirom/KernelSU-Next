@@ -164,9 +164,9 @@ static long ksu_handle_execve_sucompat_common(const char __user **filename_user,
 
 	ret = strncpy_from_user_nofault(path, fn, sizeof(path));
 	if (ret < 0 && preempt_count()) {
-		preempt_enable_no_resched_notrace();
+		preempt_enable();
 		ret = strncpy_from_user(path, fn, sizeof(path));
-		preempt_disable_notrace();
+		preempt_disable();
 	}
 
 	if (ret < 0) {

@@ -719,9 +719,9 @@ static int ksu_execve_syscall_common(struct pt_regs *real_regs,
 	memset(path, 0, sizeof(path));
 	ret = strncpy_from_user_nofault(path, fn, 32);
 	if (ret < 0 && preempt_count()) {
-		preempt_enable_no_resched_notrace();
+		preempt_enable();
 		ret = strncpy_from_user(path, fn, 32);
-		preempt_disable_notrace();
+		preempt_disable();
 	}
 
 	if (ret < 0) {
